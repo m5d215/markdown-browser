@@ -1618,12 +1618,15 @@ impl App {
 
     fn selection_text(&self, start: usize, end: usize) -> String {
         let end = end.min(self.last_line_index());
+        let Some(lines) = self.lines.get(start..=end) else {
+            return String::new();
+        };
         let mut out = String::new();
-        for idx in start..=end {
-            if idx > start {
+        for (i, line) in lines.iter().enumerate() {
+            if i > 0 {
                 out.push('\n');
             }
-            for span in &self.lines[idx].spans {
+            for span in &line.spans {
                 out.push_str(&span.text);
             }
         }
