@@ -2,21 +2,18 @@
 //! TUI). Centralized so extension flags don't drift across sinks.
 
 use comrak::nodes::AstNode;
-use comrak::options::Extension;
 use comrak::{Arena, Options, parse_document};
 
 pub fn options() -> Options<'static> {
-    Options {
-        extension: Extension {
-            strikethrough: true,
-            table: true,
-            tasklist: true,
-            autolink: true,
-            shortcodes: true,
-            ..Default::default()
-        },
-        ..Default::default()
-    }
+    // comrak 1.x marks `Options` / `Extension` as `#[non_exhaustive]`, so
+    // struct-literal construction is no longer allowed outside the crate.
+    let mut opts = Options::default();
+    opts.extension.strikethrough = true;
+    opts.extension.table = true;
+    opts.extension.tasklist = true;
+    opts.extension.autolink = true;
+    opts.extension.shortcodes = true;
+    opts
 }
 
 /// Detect a YAML (`---`) or TOML (`+++`) front matter delimiter on the
