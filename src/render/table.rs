@@ -57,7 +57,7 @@ pub fn render_table<'a>(
     let mut rows: Vec<Row> = Vec::new();
     for row_node in table.children() {
         let row_data = row_node.data.borrow();
-        let NodeValue::TableRow(is_header) = row_data.value else {
+        let NodeValue::TableRow(ref row_meta) = row_data.value else {
             continue;
         };
         let mut cells = Vec::new();
@@ -72,6 +72,7 @@ pub fn render_table<'a>(
             cells.push(spans);
             cell_links.push(links);
         }
+        let is_header = row_meta.header;
         drop(row_data);
         rows.push(Row {
             header: is_header,

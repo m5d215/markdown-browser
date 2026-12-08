@@ -155,12 +155,11 @@ fn render_block<'a>(
                 // Check whether this child is a GFM task item so we can
                 // emit the right marker. comrak places TaskItem nodes
                 // directly under List, replacing Item in the AST.
-                let task = match &item.data.borrow().value {
-                    NodeValue::TaskItem(t) => Some(*t),
+                let task_done = match &item.data.borrow().value {
+                    NodeValue::TaskItem(t) => Some(t.symbol.is_some()),
                     _ => None,
                 };
-                if let Some(t) = task {
-                    let done = t.symbol.is_some();
+                if let Some(done) = task_done {
                     let marker = if done { "[x] " } else { "[ ] " };
                     let style = if done {
                         ctx.theme.task_marker_done
@@ -273,7 +272,7 @@ fn render_block<'a>(
             push_block(out, start, BlockKind::Leaf);
         }
 
-        NodeValue::ThematicBreak => {
+        NodeValue::ThematicBreak(_) => {
             drop(data);
             let start = out.lines.len();
             let mut line = StyledLine::new();

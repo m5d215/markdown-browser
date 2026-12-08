@@ -44,21 +44,21 @@ fn render_inline<'a>(
             push(out, &code.literal, base.merge(theme.code_inline));
         }
 
-        NodeValue::Emph => {
+        NodeValue::Emph(_) => {
             let style = base.merge(theme.emph);
             for child in node.children() {
                 render_inline(child, style, theme, out, links);
             }
         }
 
-        NodeValue::Strong => {
+        NodeValue::Strong(_) => {
             let style = base.merge(theme.strong);
             for child in node.children() {
                 render_inline(child, style, theme, out, links);
             }
         }
 
-        NodeValue::Strikethrough => {
+        NodeValue::Strikethrough(_) => {
             let style = base.merge(theme.strikethrough);
             for child in node.children() {
                 render_inline(child, style, theme, out, links);
